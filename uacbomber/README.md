@@ -63,10 +63,6 @@ uacbomber <BASE64_Blob>
 ```
 
 
-# Execute with encoded payload
-uacbomber $encoded
-```
-
 ## Payload Development
 
 ### Default Behavior
